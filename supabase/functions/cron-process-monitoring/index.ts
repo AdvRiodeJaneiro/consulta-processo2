@@ -30,10 +30,14 @@ serve(async (req) => {
     let processesToCheck = [];
     let isTest = false;
     let testUserId = null;
+    let scope: 'admins' | 'users' | 'all' = 'all';
 
     // Tentar ler o corpo da requisição para verificar se é um teste
     try {
       const body = await req.json();
+      if (body?.scope === 'admins' || body?.scope === 'users') {
+        scope = body.scope;
+      }
       if (body && body.test_process_number) {
         isTest = true;
         testUserId = body.test_user_id;
@@ -77,7 +81,7 @@ serve(async (req) => {
       processesToCheck = processes || [];
     }
 
-    console.log(`[cron-process-monitoring] Encontrados ${processesToCheck.length} processos para verificar.`);
+    console.log(`[cron-process-monitoring] Encontrados ${processesToCheck.length} processos para verificar (escopo: ${scope}).`);
 
     const ESC_API_KEY = Deno.env.get('ESCAVADOR_API_KEY')
     const BASE_URL = "https://api.escavador.com/api/v2"
@@ -113,6 +117,10 @@ serve(async (req) => {
       // 2. Verificação de saldo de créditos (Ignorada se for Admin)
       const currentCredits = profile.monitoring_credits || 0;
       const isAdmin = profile.is_admin === true;
+
+      // O agendamento de 3 dias atende apenas admins; o de 15/30, os demais usuários.
+      if (!isTest && scope === 'admins' && !isAdmin) continue;
+      if (!isTest && scope === 'users' && isAdmin) continue;
 
       if (currentCredits <= 0 && !isTest && !isAdmin) {
         console.log(`[cron-process-monitoring] Usuário ${proc.user_id} está sem créditos de monitoramento (${currentCredits}).`);

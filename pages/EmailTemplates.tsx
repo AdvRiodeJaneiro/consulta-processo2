@@ -227,12 +227,12 @@ export default function EmailTemplates() {
 </body>
 </html>`;
       } else if (selectedTemplate.slug === 'monitoring_report_no_progress') {
-        defaultSubject = '🔍 Relatório Quinzenal: Sem novas movimentações - Processo CNJ: {{numero_processo}}';
+        defaultSubject = '🔍 Relatório de Acompanhamento: Sem novas movimentações - Processo CNJ: {{numero_processo}}';
         defaultHtml = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Relatório Quinzenal - Sem Avanço</title>
+  <title>Relatório de Acompanhamento - Sem Avanço</title>
   <style>
     body { font-family: sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 20px; }
     .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; }
@@ -248,7 +248,7 @@ export default function EmailTemplates() {
 <body>
   <div class="container">
     <div class="header">
-      <h1>🔍 Relatório Quinzenal</h1>
+      <h1>🔍 Relatório de Acompanhamento</h1>
     </div>
     <div class="content">
       <p>Olá, <strong>{{nome_usuario}}</strong>,</p>
@@ -275,12 +275,12 @@ export default function EmailTemplates() {
 </body>
 </html>`;
       } else if (selectedTemplate.slug === 'monitoring_report_with_progress') {
-        defaultSubject = '🔔 Relatório Quinzenal: Nova movimentação detectada! - Processo CNJ: {{numero_processo}}';
+        defaultSubject = '🔔 Relatório de Acompanhamento: Nova movimentação detectada! - Processo CNJ: {{numero_processo}}';
         defaultHtml = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Relatório Quinzenal - Nova Movimentação</title>
+  <title>Relatório de Acompanhamento - Nova Movimentação</title>
   <style>
     body { font-family: sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 20px; }
     .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; }
@@ -301,7 +301,7 @@ export default function EmailTemplates() {
 <body>
   <div class="container">
     <div class="header">
-      <h1>🔔 Relatório Quinzenal</h1>
+      <h1>🔔 Relatório de Acompanhamento</h1>
     </div>
     <div class="content">
       <p>Olá, <strong>{{nome_usuario}}</strong>,</p>
@@ -370,7 +370,7 @@ export default function EmailTemplates() {
         <p class="process-value">{{numero_processo}}</p>
       </div>
       
-      <p>Para garantir que você continue recebendo as atualizações automáticas e relatórios quinzenais do seu processo, adicione mais saldo à sua conta agora mesmo.</p>
+      <p>Para garantir que você continue recebendo as atualizações automáticas e relatórios de acompanhamento do seu processo, adicione mais saldo à sua conta agora mesmo.</p>
       
       <div class="btn-container">
         <a href="{{link_painel}}" class="btn-recharge">💳 Adicionar Créditos</a>
